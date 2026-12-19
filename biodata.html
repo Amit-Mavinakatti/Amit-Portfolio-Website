@@ -1,0 +1,623 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bio-data and academic profile of Amit Mavinakatti.">
+    <title>Bio-data | Amit Mavinakatti</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #080e17;
+            --panel: #111d2b;
+            --panel-light: #172638;
+            --cyan: #00e5ff;
+            --text: #eaf4fc;
+            --muted: #9aafc2;
+            --border: rgba(0, 229, 255, .18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(8, 14, 23, .92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: var(--cyan);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action {
+            border: 1px solid var(--border);
+            background: var(--panel);
+            color: var(--text);
+            padding: 9px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            transition: .25s;
+        }
+
+        .action:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+            background: radial-gradient(ellipse at top, rgba(0, 229, 255, .12), transparent 65%);
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: var(--cyan);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        .profile-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .tag {
+            padding: 7px 13px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: rgba(17, 29, 43, .8);
+            font-size: 12px;
+            color: var(--cyan);
+        }
+
+        main {
+            width: min(900px, 90%);
+            margin: 0 auto 70px;
+        }
+
+        .section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .section-heading {
+            width: 100%;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: transparent;
+            border: 0;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .heading-label {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .heading-label i {
+            color: var(--cyan);
+            width: 20px;
+        }
+
+        .toggle-icon {
+            color: var(--cyan);
+            transition: transform .25s;
+        }
+
+        .section-heading[aria-expanded="true"] .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            padding: 0 24px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-content p {
+            color: var(--muted);
+            margin-top: 17px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .detail {
+            background: var(--panel-light);
+            border: 1px solid rgba(255, 255, 255, .04);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .detail small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .detail strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .timeline-item {
+            margin-top: 20px;
+            padding-left: 18px;
+            border-left: 2px solid var(--cyan);
+        }
+
+        .timeline-item h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .skill {
+            background: var(--panel-light);
+            color: var(--cyan);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .project {
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--panel-light);
+            border-radius: 10px;
+        }
+
+        .project h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .project p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .declaration {
+            font-style: italic;
+        }
+
+        .signature {
+            margin-top: 28px;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 13px 5%;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+
+            .action {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 55px 18px 40px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                padding: 17px;
+                font-size: 15px;
+            }
+
+            .section-content {
+                padding: 0 17px 20px;
+            }
+        }
+
+        @media print {
+            :root {
+                --bg: #ffffff;
+                --panel: #ffffff;
+                --panel-light: #f3f6f8;
+                --text: #111827;
+                --muted: #374151;
+                --cyan: #087e91;
+                --border: #d5dce2;
+            }
+
+            body {
+                background: white;
+                color: #111827;
+            }
+
+            .topbar,
+            .top-actions,
+            footer {
+                display: none !important;
+            }
+
+            .hero {
+                padding: 25px 10px;
+                background: none;
+            }
+
+            main {
+                width: 100%;
+                margin: 0;
+            }
+
+            .section {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section-content {
+                display: block !important;
+            }
+
+            .toggle-icon {
+                display: none;
+            }
+
+            .section-heading {
+                color: #111827;
+            }
+
+            .tag,
+            .skill {
+                color: #087e91;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">APS<span>.</span></a>
+        <div class="top-actions">
+            <a href="index.html" class="action">
+                <i class="fas fa-arrow-left"></i> Portfolio
+            </a>
+            <button class="action" id="printBtn">
+                <i class="fas fa-print"></i> Print
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="eyebrow">Personal Profile</span>
+        <h1>Amit <span>Mavinakatti</span></h1>
+        <p>
+            Computer Science Engineering student, aspiring software developer,
+            and technology enthusiast focused on continuous learning and building
+            practical solutions.
+        </p>
+        <div class="profile-tags">
+            <span class="tag">CSE Student</span>
+            <span class="tag">Class of 2028</span>
+            <span class="tag">Aspiring Software Engineer</span>
+        </div>
+    </section>
+
+    <main>
+
+        <section class="section">
+            <button class="section-heading" aria-expanded="true">
+                <span class="heading-label"><i class="fas fa-user"></i> Personal Information</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="section-content">
+                <div class="detail-grid">
+                    <div class="detail">
+                        <small>Full Name</small>
+                        <strong>Amit Mavinakatti</strong>
+                    </div>
+                    <div class="detail">
+                        <small>Professional Area</small>
+                        <strong>Computer Science Engineering</strong>
+                    </div>
+                    <div class="detail">
+                        <small>Expected Graduation</small>
+                        <strong>2028</strong>
+                    </div>
+                    <div class="detail">
+                        <small>Email</small>
+                        <strong>amitmavinakatti1@gmail.com</strong>
+                    </div>
+                    <div class="detail">
+                        <small>College / University</small>
+                        <strong>A.G.M Rural college of Engineering and Tech Varur 581207 </strong>
+                    </div>
+                    <div class="detail">
+                        <small>Location</small>
+                        <strong>Varur, Karnataka</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <button class="section-heading" aria-expanded="true">
+                <span class="heading-label"><i class="fas fa-bullseye"></i> Career Objective</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="section-content">
+                <p>
+                    To develop a career in software engineering by applying
+                    problem-solving skills, programming knowledge, and technical
+                    curiosity to build reliable and useful software solutions.
+                    I aim to continuously improve my engineering skills while
+                    contributing to meaningful projects and collaborative teams.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <button class="section-heading" aria-expanded="true">
+                <span class="heading-label"><i class="fas fa-graduation-cap"></i> Educational Qualifications</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="section-content">
+                <div class="timeline-item">
+                    <h3>Bachelor of Engineering — Computer Science</h3>
+                    <p>A.G.M Rural college of Engineering and Tech Varur 581207</p>
+                    <p>Expected graduation: 2028</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Pre-University / Class XII</h3>
+                    <p>Konnur Science Pre-University College Yallatti</p>
+                    <p>Passing year: 2023</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Secondary School / Class X</h3>
+                    <p>S.M High School Terdal Bagalkot District Karnataka</p>
+                    <p>Passing year: 2021</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <button class="section-heading" aria-expanded="true">
+                <span class="heading-label"><i class="fas fa-code"></i> Technical Skills</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="section-content">
+                <p>Programming languages</p>
+                <div class="skills">
+                    <span class="skill">Java</span>
+                    <span class="skill">Python</span>
+                    <span class="skill">C</span>
+                    <span class="skill">JavaScript</span>
+                </div>
+                <p>Web development and tools</p>
+                <div class="skills">
+                    <span class="skill">HTML</span>
+                    <span class="skill">CSS</span>
+                    <span class="skill">React</span>
+                    <span class="skill">Git</span>
+                    <span class="skill">GitHub</span>
+                    <span class="skill">VS Code</span>
+                </div>
+                <p>Core areas</p>
+                <div class="skills">
+                    <span class="skill">Data Structures & Algorithms</span>
+                    <span class="skill">Problem Solving</span>
+                    <span class="skill">Artificial Intelligence</span>
+                    <span class="skill">Software Development</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <button class="section-heading" aria-expanded="true">
+                <span class="heading-label"><i class="fas fa-laptop-code"></i> Projects</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="section-content">
+                <div class="project">
+                    <h3>Edge Adaptive Intelligence</h3>
+                    <p>
+                        An academic project focused on suspicious behaviour
+                        detection using spatio-temporal graph learning and
+                        edge intelligence.
+                    </p>
+                </div>
+                <div class="project">
+                    <h3>GRIDGUARD</h3>
+                    <p>
+                        A software project exploring technology-based solutions
+                        to practical problems.
+                    </p>
+                </div>
+                <div class="project">
+                    <h3>Amit's Personal Space (APS)</h3>
+                    <p>
+                        A personal portfolio website showcasing projects,
+                        skills, achievements, and development journey.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <button class="section-heading" aria-expanded="true">
+                <span class="heading-label"><i class="fas fa-award"></i> Achievements & Activities</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="section-content">
+                <div class="timeline-item">
+                    <h3>Google Student Ambassador 2026</h3>
+                    <p>Student community and technology engagement.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Continuous DSA Practice</h3>
+                    <p>Practising programming and problem solving using Java.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Independent Project Development</h3>
+                    <p>Building and documenting practical software projects.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <button class="section-heading" aria-expanded="true">
+                <span class="heading-label"><i class="fas fa-file-signature"></i> Declaration</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="section-content">
+                <p class="declaration">
+                    I hereby declare that the information provided in this
+                    bio-data is accurate to the best of my knowledge and belief.
+                </p>
+                <div class="signature">
+                    Amit Mavinakatti
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Amit Mavinakatti · Amit's Personal Space
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            // Expand and collapse individual bio-data sections.
+            $(".section-heading").on("click", function () {
+                const button = $(this);
+                const content = button.next(".section-content");
+                const isExpanded = button.attr("aria-expanded") === "true";
+
+                button.attr("aria-expanded", String(!isExpanded));
+                content.stop(true, true).slideToggle(250);
+            });
+
+            // Print the complete bio-data.
+            $("#printBtn").on("click", function () {
+                $(".section-content").show();
+                $(".section-heading").attr("aria-expanded", "true");
+                window.print();
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

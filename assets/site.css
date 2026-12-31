@@ -27,6 +27,20 @@
   --border-bright: var(--site-accent-border);
   --legal-cyan: var(--site-accent);
   --glass-border: var(--site-accent-border);
+
+  /* Compatibility aliases used by the existing page-level styles. */
+  --bg: var(--site-bg);
+  --bg-soft: #0b1017;
+  --panel: var(--site-surface);
+  --panel-light: #151e29;
+  --text: var(--site-text);
+  --muted: var(--site-muted);
+  --border: rgba(255, 255, 255, 0.09);
+  --legal-bg: var(--site-bg);
+  --legal-bg-raised: #0d1322;
+  --legal-surface-solid: var(--site-surface);
+  --legal-text: var(--site-text);
+  --legal-muted: var(--site-muted);
   --shadow-glow: 0 0 30px rgba(0, 229, 255, 0.08);
 }
 
@@ -36,6 +50,8 @@ html {
 }
 
 body {
+  color: var(--site-text);
+  background-color: var(--site-bg);
   font-family: var(--site-font-body);
 }
 

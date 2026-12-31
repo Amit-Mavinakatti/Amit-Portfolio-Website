@@ -7,6 +7,10 @@
 
   const $ = (id) => document.getElementById(id);
   const number = (value) => new Intl.NumberFormat("en-IN").format(value);
+  const ACTIVITY_YEAR = new Date().getFullYear();
+  const REFRESH_INTERVAL = 10 * 60 * 1000;
+  let lastRefreshAt = 0;
+  let refreshInProgress = false;
   const updatedLabel = () => "Refreshed " + new Intl.DateTimeFormat("en-IN", {
     day: "2-digit", month: "short", year: "numeric",
     hour: "2-digit", minute: "2-digit"
@@ -32,8 +36,8 @@
   function renderHeatmap(contributions) {
     const host = $("creator-github-heatmap");
     if (!host || !Array.isArray(contributions) || !contributions.length) return;
-    const valid = contributions.filter((item) => item && /^2026-/.test(item.date));
-    if (!valid.length) throw new Error("No 2026 contribution history returned.");
+    const valid = contributions.filter((item) => item && new RegExp("^" + ACTIVITY_YEAR + "-").test(item.date));
+    if (!valid.length) throw new Error("No current-year contribution history returned.");
 
     const firstDate = new Date(valid[0].date + "T00:00:00");
     const offset = firstDate.getDay();
@@ -59,14 +63,14 @@
     });
 
     const total = valid.reduce((sum, item) => sum + (Number(item.count) || 0), 0);
-    $("creator-github-heatmap-note").textContent = number(total) + " contributions in 2026";
+    $("creator-github-heatmap-note").textContent = number(total) + " contributions in " + ACTIVITY_YEAR;
   }
 
   async function loadGithub() {
     const username = "Amit-Mavinakatti";
     const [profileResult, contributionResult, repositoriesResult] = await Promise.allSettled([
       fetchJson("https://api.github.com/users/" + username),
-      fetchJson("https://github-contributions-api.jogruber.de/v4/" + username + "?y=2026"),
+      fetchJson("https://github-contributions-api.jogruber.de/v4/" + username + "?y=" + ACTIVITY_YEAR),
       fetchJson("https://api.github.com/users/" + username + "/repos?type=owner&sort=updated&per_page=100")
     ]);
 
@@ -78,7 +82,7 @@
 
     if (contributionResult.status === "fulfilled") {
       const payload = contributionResult.value;
-      const total = payload.total && (payload.total["2026"] ?? payload.total);
+      const total = payload.total && (payload.total[String(ACTIVITY_YEAR)] ?? payload.total);
       if (Number.isFinite(Number(total))) $("creator-github-contributions").textContent = number(Number(total));
       renderHeatmap(payload.contributions);
     } else {
@@ -200,10 +204,29 @@
     $("creator-leetcode-updated").textContent = "Live stats unavailable; profile link remains available";
   }
 
-  async function init() {
+  async function refreshAll() {
+    if (refreshInProgress || document.visibilityState === "hidden") return;
+    refreshInProgress = true;
+    lastRefreshAt = Date.now();
+    try {
+      await Promise.allSettled([loadGithub(), loadLeetCode().catch(markLeetCodeUnavailable)]);
+    } finally {
+      refreshInProgress = false;
+    }
+  }
+
+  function init() {
     if (!$("creator-analytics")) return;
-    const tasks = [loadGithub(), loadLeetCode().catch(markLeetCodeUnavailable)];
-    await Promise.allSettled(tasks);
+    refreshAll();
+    window.setInterval(() => {
+      if (Date.now() - lastRefreshAt >= REFRESH_INTERVAL) refreshAll();
+    }, 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Date.now() - lastRefreshAt >= REFRESH_INTERVAL) refreshAll();
+    });
+    window.addEventListener("focus", () => {
+      if (Date.now() - lastRefreshAt >= REFRESH_INTERVAL) refreshAll();
+    });
   }
 
   if (document.readyState === "loading") {

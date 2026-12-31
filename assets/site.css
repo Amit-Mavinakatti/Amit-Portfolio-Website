@@ -837,3 +837,10 @@ section:not(#home) { padding-block: clamp(2.6rem, 5vw, 4.4rem) !important; }
   .creator-analytics-loading-dot { animation: none !important; }
   .creator-analytics-project-card, .creator-analytics-difficulty-row > div i { transition: none !important; }
 }
+
+/* LeetCode platform identity — keep its accent distinct from GitHub. */
+.creator-analytics-leetcode-icon {
+  color: #ffc36a;
+  border-color: rgba(255, 161, 22, .24);
+  background: rgba(255, 161, 22, .10);
+}

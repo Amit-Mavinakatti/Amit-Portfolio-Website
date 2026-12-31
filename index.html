@@ -23454,5 +23454,41 @@ window.addEventListener("scroll", () => {
 
 })();
 </script>
+
+<script>
+/* PORTFOLIO COMPACT DISCLOSURES
+   Keeps every original item and interaction; groups long collections
+   behind native, keyboard-accessible disclosure controls. */
+(() => {
+  const disclosures = [
+    { selector: ".journey-timeline", items: ".journey-item", title: "Explore the full journey", detail: "Year-by-year milestones" },
+    { selector: ".coding-platform-grid", items: ".coding-platform-card", title: "Explore coding profiles", detail: "Platforms and practice details" },
+    { selector: ".projects-grid", items: ".project-card", title: "Explore all projects", detail: "Project cards and build details" },
+    { selector: ".skills-main-grid", items: ".skill-domain", title: "Explore technical skills", detail: "Technologies grouped by domain" },
+    { selector: ".certificates-grid", items: ".certificate-card", title: "Explore all credentials", detail: "Certificates and learning records" },
+    { selector: ".experience-timeline", items: ".experience-item", title: "Explore experience", detail: "Programs, roles and responsibilities" },
+    { selector: ".achievements-container", items: ".achievement-card", title: "Explore achievements", detail: "Recognition, awards and milestones" },
+    { selector: ".social-accounts-grid", items: ".social-account-card", title: "Explore all platforms", detail: "Developer, learning and social profiles" }
+  ];
+
+  disclosures.forEach(({ selector, items, title, detail }) => {
+    const content = document.querySelector(selector);
+    if (!content || content.closest("details")) return;
+
+    const count = content.querySelectorAll(items).length;
+    const disclosure = document.createElement("details");
+    disclosure.className = "portfolio-disclosure";
+    const summary = document.createElement("summary");
+    summary.innerHTML = '<span class="disclosure-copy"><strong></strong><small></small></span><span class="disclosure-count"></span><span class="disclosure-chevron" aria-hidden="true"></span>';
+    summary.querySelector("strong").textContent = title;
+    summary.querySelector("small").textContent = detail;
+    summary.querySelector(".disclosure-count").textContent = count + (count === 1 ? " item" : " items");
+    disclosure.appendChild(summary);
+    content.parentNode.insertBefore(disclosure, content);
+    disclosure.appendChild(content);
+  });
+})();
+</script>
+
 </body>
 </html>

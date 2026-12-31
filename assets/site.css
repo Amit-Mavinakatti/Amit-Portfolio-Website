@@ -742,7 +742,7 @@ section:not(#home) { padding-block: clamp(2.6rem, 5vw, 4.4rem) !important; }
 .creator-analytics-linkedin-primary > strong { display: block; margin: 9px 0 3px; color: #f5fbff; font: 750 clamp(2.8rem, 6vw, 4.7rem)/1 var(--site-font-heading, sans-serif); letter-spacing: -.075em; font-variant-numeric: tabular-nums; }
 .creator-analytics-metric-caption, .creator-analytics-metric-foot { display: block; color: #91a9bd; font-size: .72rem; }
 .creator-analytics-impression-track { height: 5px; max-width: 340px; margin: 19px 0 11px; overflow: hidden; border-radius: 9px; background: rgba(255,255,255,.09); }
-.creator-analytics-impression-track span { display: block; width: 84%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #57dfe7, #83aaff); box-shadow: 0 0 15px rgba(87,223,231,.3); }
+.creator-analytics-impression-track span { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #57dfe7, #83aaff); box-shadow: 0 0 15px rgba(87,223,231,.3); }
 .creator-analytics-metric-foot { color: #6f8ba1; font-size: .65rem; }
 .creator-analytics-linkedin-secondary { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
 .creator-analytics-stat { min-width: 0; padding: 17px 18px; border: 1px solid rgba(255,255,255,.075); border-radius: 13px; background: rgba(255,255,255,.035); }

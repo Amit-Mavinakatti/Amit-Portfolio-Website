@@ -68,6 +68,10 @@
 
   async function loadGithub() {
     const username = "Amit-Mavinakatti";
+    const contributionValue = $("creator-github-contributions");
+    if (contributionValue && contributionValue.nextElementSibling) {
+      contributionValue.nextElementSibling.textContent = "Contributions in " + ACTIVITY_YEAR;
+    }
     const [profileResult, contributionResult, repositoriesResult] = await Promise.allSettled([
       fetchJson("https://api.github.com/users/" + username),
       fetchJson("https://github-contributions-api.jogruber.de/v4/" + username + "?y=" + ACTIVITY_YEAR),

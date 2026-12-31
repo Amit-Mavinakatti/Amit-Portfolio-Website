@@ -1,0 +1,92 @@
+/* =========================================================
+   AMIT MAVINAKATTI — SHARED PORTFOLIO DESIGN SYSTEM
+   Shared foundations for index, gallery, bio-data and legal pages.
+   Page-specific components retain their own layouts and treatments.
+   ========================================================= */
+
+:root {
+  --site-bg: #07090e;
+  --site-surface: #101720;
+  --site-text: #f3f7fa;
+  --site-muted: #9aa7b5;
+  --site-accent: #00e5ff;
+  --site-accent-soft: rgba(0, 229, 255, 0.12);
+  --site-accent-border: rgba(0, 229, 255, 0.24);
+  --site-font-body: "DM Sans", sans-serif;
+  --site-font-heading: "Space Grotesk", sans-serif;
+  --site-font-mono: "DM Mono", monospace;
+  --site-radius-sm: 10px;
+  --site-radius-md: 16px;
+  --site-radius-lg: 24px;
+
+  /* Keep legacy page tokens aligned to one brand accent. */
+  --accent: var(--site-accent);
+  --cyan: var(--site-accent);
+  --cyan-bright: #8ff5ff;
+  --cyan-dim: var(--site-accent-soft);
+  --border-bright: var(--site-accent-border);
+  --legal-cyan: var(--site-accent);
+  --glass-border: var(--site-accent-border);
+  --shadow-glow: 0 0 30px rgba(0, 229, 255, 0.08);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--site-font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--site-font-heading);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #061018;
+  background: var(--site-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

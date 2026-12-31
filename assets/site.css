@@ -1360,3 +1360,909 @@ section:not(#home) { padding-block: clamp(2.6rem, 5vw, 4.4rem) !important; }
     transform: none !important;
   }
 }
+
+
+/* =========================================================
+   EXPERIENCE, JOURNEY & RECOGNITION — PRESENTATION POLISH
+   Existing content, proof links and section structure retained.
+   ========================================================= */
+
+/* EXPERIENCE & LEADERSHIP */
+.experience-section {
+  padding: clamp(5rem, 8vw, 7.5rem) clamp(18px, 5%, 76px) clamp(4.5rem, 7vw, 6rem);
+}
+
+.experience-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.experience-section .experience-heading {
+  margin-bottom: clamp(2.6rem, 5vw, 4rem);
+}
+
+.experience-subsection {
+  width: min(1080px, 100%);
+  margin: 0 auto clamp(3.2rem, 6vw, 4.8rem);
+}
+
+.experience-subsection:last-of-type {
+  margin-bottom: 2.5rem;
+}
+
+.experience-subsection-heading {
+  gap: 17px;
+  margin-bottom: 1.7rem;
+}
+
+.experience-subsection-icon {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(111, 224, 239, .2);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(0, 213, 235, .1), rgba(83, 137, 255, .045));
+  color: #82e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.experience-subsection-heading > div:last-child > span {
+  color: #6f9aac;
+  font: 700 .59rem var(--site-font-mono, monospace);
+  letter-spacing: .16em;
+}
+
+.experience-subsection-heading h3 {
+  color: #edf6fb;
+  font-size: clamp(1.12rem, 2vw, 1.42rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.experience-subsection-heading p {
+  color: #94a8b8;
+  font-size: .76rem;
+  line-height: 1.65;
+}
+
+.experience-timeline {
+  padding-left: 52px;
+}
+
+.experience-timeline::before {
+  left: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(102, 225, 237, .65), rgba(93, 160, 221, .28) 68%, rgba(255, 255, 255, .035));
+}
+
+.experience-item {
+  margin-bottom: 18px;
+}
+
+.experience-node {
+  left: -52px;
+  top: 25px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(111, 224, 239, .3);
+  background: #0b1520;
+  color: #80e6ef;
+  box-shadow: 0 0 0 5px rgba(96, 216, 232, .055), 0 8px 22px rgba(0, 0, 0, .24);
+}
+
+.experience-card {
+  padding: clamp(20px, 2.6vw, 29px);
+  border: 1px solid rgba(164, 195, 218, .12);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(0, 211, 235, .045), transparent 43%),
+    linear-gradient(145deg, rgba(18, 30, 44, .84), rgba(8, 15, 24, .94));
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .045);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(104, 220, 235, .25);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .27), 0 0 22px rgba(0, 210, 235, .04);
+}
+
+.experience-card-top {
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 13px;
+}
+
+.experience-type {
+  color: #72dce8;
+  font: 700 .58rem var(--site-font-mono, monospace);
+  letter-spacing: .13em;
+}
+
+.experience-card h4 {
+  margin: 7px 0 5px;
+  color: #f0f6fa;
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.experience-company {
+  color: #a5b8c7;
+  font-size: .75rem;
+  line-height: 1.55;
+}
+
+.experience-date {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid rgba(134, 184, 207, .16);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .035);
+  color: #b6c8d5;
+  font: 600 .61rem var(--site-font-mono, monospace);
+  letter-spacing: .04em;
+}
+
+.experience-description {
+  max-width: 760px;
+  color: #a1b1bf;
+  font-size: .77rem;
+  line-height: 1.8;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.experience-tags span {
+  padding: 6px 9px;
+  border: 1px solid rgba(151, 190, 211, .13);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .03);
+  color: #b4c4d0;
+  font: 500 .59rem var(--site-font-mono, monospace);
+  line-height: 1.35;
+}
+
+.experience-leadership-highlights {
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.experience-leadership-highlights div {
+  padding: 13px 10px;
+  border: 1px solid rgba(151, 190, 211, .12);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.experience-leadership-highlights strong {
+  color: #8ce9f0;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.experience-leadership-highlights span {
+  color: #9aabba;
+  font-size: .58rem;
+  letter-spacing: .035em;
+  line-height: 1.5;
+}
+
+.experience-card-footer {
+  gap: 12px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(151, 190, 211, .11);
+  color: #91a6b6;
+  font-size: .65rem;
+  line-height: 1.6;
+}
+
+.experience-card-footer a {
+  color: #83e5ed;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.experience-card-footer a:hover {
+  color: #effdff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.experience-empty-card {
+  gap: 18px;
+  padding: 24px;
+  border: 1px dashed rgba(139, 180, 202, .2);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .018);
+}
+
+.experience-empty-icon {
+  border: 1px solid rgba(111, 224, 239, .16);
+  border-radius: 13px;
+  background: rgba(0, 210, 235, .05);
+  color: #81dfe9;
+}
+
+.experience-empty-card h4 {
+  color: #e8f1f7;
+  font-size: 1rem;
+}
+
+.experience-empty-card p {
+  color: #94a8b8;
+  font-size: .73rem;
+  line-height: 1.7;
+}
+
+.experience-empty-status {
+  padding: 7px 10px;
+  border: 1px solid rgba(139, 180, 202, .14);
+  border-radius: 8px;
+  color: #8ea4b5;
+  font-size: .6rem;
+}
+
+.experience-footer {
+  width: min(1080px, 100%);
+  margin: 2rem auto 0;
+}
+
+/* CERTIFICATES & CREDENTIALS */
+.certificates-section {
+  padding: clamp(5rem, 8vw, 7.5rem) clamp(18px, 5%, 76px) clamp(4.5rem, 7vw, 6rem);
+}
+
+.certificates-overview {
+  width: min(1080px, 100%);
+  gap: 12px;
+  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.certificate-overview-card {
+  min-height: 96px;
+  padding: 17px 18px;
+  gap: 13px;
+  border: 1px solid rgba(164, 195, 218, .12);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(18, 31, 45, .8), rgba(9, 16, 25, .88));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+.certificate-overview-icon {
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(104, 221, 235, .18);
+  border-radius: 11px;
+  background: rgba(0, 210, 235, .06);
+  color: #80e4ed;
+}
+
+.certificate-overview-card span {
+  color: #829bad;
+  font: 700 .55rem var(--site-font-mono, monospace);
+  letter-spacing: .12em;
+}
+
+.certificate-overview-card strong {
+  color: #e9f4f9;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.certificates-featured {
+  width: min(1080px, 100%);
+  min-height: 0;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.8rem);
+  border: 1px solid rgba(105, 220, 235, .2);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 218, 238, .07), transparent 45%),
+    linear-gradient(145deg, rgba(18, 31, 45, .9), rgba(8, 15, 24, .96));
+  box-shadow: 0 22px 58px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.certificate-featured-visual {
+  min-width: 0;
+  min-height: 350px;
+  padding: 30px;
+  border-right: 1px solid rgba(148, 205, 225, .1);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(0, 211, 235, .09), transparent 58%),
+    linear-gradient(145deg, rgba(9, 24, 35, .9), rgba(8, 14, 23, .95));
+}
+
+.certificate-frame {
+  width: min(100%, 410px);
+  border: 1px solid rgba(177, 211, 226, .2);
+  border-radius: 12px;
+  background: #0b121a;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .42), 0 0 24px rgba(0, 210, 235, .055);
+  overflow: hidden;
+}
+
+.certificate-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+  object-fit: contain;
+}
+
+.certificate-featured-badge {
+  border: 1px solid rgba(117, 218, 234, .2);
+  border-radius: 999px;
+  background: rgba(8, 20, 30, .82);
+  color: #bceef2;
+  font: 700 .57rem var(--site-font-mono, monospace);
+  letter-spacing: .1em;
+}
+
+.certificate-featured-content {
+  min-width: 0;
+  padding: clamp(25px, 3.3vw, 42px);
+  justify-content: center;
+}
+
+.certificate-category {
+  color: #7ee2eb;
+  font: 700 .59rem var(--site-font-mono, monospace);
+  letter-spacing: .13em;
+}
+
+.certificate-status {
+  border: 1px solid rgba(88, 201, 153, .2);
+  border-radius: 999px;
+  background: rgba(88, 201, 153, .055);
+  color: #8de0b8;
+  font: 700 .55rem var(--site-font-mono, monospace);
+  letter-spacing: .08em;
+}
+
+.certificate-featured-content h3 {
+  color: #f0f7fb;
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.certificate-featured-content > p {
+  max-width: 590px;
+  color: #a3b3c0;
+  font-size: .78rem;
+  line-height: 1.8;
+}
+
+.certificate-featured-details {
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.certificate-featured-details > div {
+  padding: 11px 12px;
+  border: 1px solid rgba(151, 190, 211, .12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.certificate-featured-details small {
+  color: #829bad;
+  font: 700 .52rem var(--site-font-mono, monospace);
+  letter-spacing: .12em;
+}
+
+.certificate-featured-details span {
+  color: #d1e0e9;
+  font-size: .68rem;
+}
+
+.certificate-btn {
+  min-height: 40px;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: .67rem;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.certificate-btn:hover {
+  transform: translateY(-2px);
+}
+
+.certificates-section-label {
+  width: min(1200px, 100%);
+  margin: 0 auto 16px;
+}
+
+.certificates-section-label > span {
+  color: #dceaf2;
+  font: 700 .65rem var(--site-font-mono, monospace);
+  letter-spacing: .14em;
+}
+
+.certificates-section-label small {
+  color: #829bad;
+  font: 600 .55rem var(--site-font-mono, monospace);
+  letter-spacing: .08em;
+}
+
+.certificates-grid {
+  width: min(1200px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 3rem;
+}
+
+.certificate-card {
+  min-width: 0;
+  min-height: 290px;
+  padding: 21px;
+  border: 1px solid rgba(164, 195, 218, .12);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(0, 211, 235, .04), transparent 46%),
+    linear-gradient(145deg, rgba(17, 29, 43, .84), rgba(9, 15, 24, .94));
+  box-shadow: 0 13px 34px rgba(0, 0, 0, .17), inset 0 1px 0 rgba(255, 255, 255, .04);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(105, 220, 235, .26);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, .25), 0 0 22px rgba(0, 210, 235, .04);
+}
+
+.certificate-card-top {
+  margin-bottom: 15px;
+}
+
+.certificate-card-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(105, 220, 235, .18);
+  border-radius: 11px;
+  background: rgba(0, 210, 235, .06);
+  color: #83e4ed;
+  box-shadow: none;
+}
+
+.certificate-card-number {
+  color: #6e879b;
+  font: 600 .61rem var(--site-font-mono, monospace);
+  letter-spacing: .08em;
+}
+
+.certificate-card-category {
+  margin-bottom: 8px;
+  color: #75dce8;
+  font: 700 .55rem var(--site-font-mono, monospace);
+  letter-spacing: .1em;
+  line-height: 1.5;
+}
+
+.certificate-card h3 {
+  margin: 0 0 8px;
+  color: #edf5fa;
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.certificate-card p {
+  color: #9eafbd;
+  font-size: .71rem;
+  line-height: 1.72;
+}
+
+.certificate-card-provider {
+  gap: 8px;
+  margin-top: 14px;
+  color: #bdcbd5;
+  font-size: .64rem;
+}
+
+.certificate-card-footer {
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(151, 190, 211, .11);
+}
+
+.certificate-card-status {
+  color: #8eaa9d;
+  font-size: .57rem;
+}
+
+.certificate-card-footer a {
+  color: #7de3ec;
+  font-size: .64rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.certificate-card-footer a:hover {
+  color: #f0fdff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.certificates-footer {
+  width: min(1200px, 100%);
+  margin-inline: auto;
+}
+
+/* ACHIEVEMENTS, BADGES & AWARDS */
+#achievements {
+  padding: clamp(5rem, 8vw, 7rem) clamp(18px, 5%, 76px);
+}
+
+#achievements > h2 {
+  width: min(820px, 100%);
+  margin: 0 auto 13px;
+  color: #f2f8fc;
+  font: 700 clamp(2rem, 4.2vw, 3.25rem)/1.12 var(--site-font-heading, sans-serif);
+  letter-spacing: -.05em;
+  text-align: center;
+  text-wrap: balance;
+  background: linear-gradient(105deg, #f7fbff 8%, #a9eff5 58%, #91b5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#achievements > h2::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 2px;
+  margin: 15px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(92, 229, 239, .35), #70e8f1, rgba(126, 165, 255, .35));
+}
+
+#achievements > .achievement-intro {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  color: #9eafbf;
+  font-size: .84rem;
+  line-height: 1.8;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+#achievements .achievements-container {
+  width: min(1120px, 100%);
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 15px;
+}
+
+#achievements .achievement-card {
+  min-width: 0;
+  gap: 16px;
+  padding: 23px;
+  border: 1px solid rgba(164, 195, 218, .12);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(0, 211, 235, .04), transparent 45%),
+    linear-gradient(145deg, rgba(17, 29, 43, .84), rgba(9, 15, 24, .94));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .04);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+#achievements .achievement-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(105, 220, 235, .25);
+  box-shadow: 0 21px 44px rgba(0, 0, 0, .25), 0 0 22px rgba(0, 210, 235, .04);
+}
+
+#achievements .achievement-featured {
+  grid-column: 1 / -1;
+  padding: clamp(23px, 3vw, 34px);
+  border-color: rgba(105, 166, 239, .25);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(66, 133, 244, .1), transparent 48%),
+    linear-gradient(120deg, rgba(18, 32, 51, .94), rgba(12, 19, 33, .96));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .23), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+#achievements .achievement-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(105, 220, 235, .18);
+  border-radius: 13px;
+  background: rgba(0, 210, 235, .06);
+  color: #83e4ed;
+  box-shadow: none;
+}
+
+#achievements .achievement-icon img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+#achievements .achievement-content {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#achievements .achievement-content h3 {
+  margin: 0 0 8px;
+  color: #eff6fb;
+  font-size: 1.03rem;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+#achievements .achievement-content p {
+  color: #a1b1bf;
+  font-size: .74rem;
+  line-height: 1.78;
+}
+
+#achievements .achievement-company {
+  color: #7fcbd7;
+  font-size: .65rem;
+  font-weight: 600;
+}
+
+#achievements .gsa-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+#achievements .gsa-label {
+  color: #8db9f2;
+  font: 700 .57rem var(--site-font-mono, monospace);
+  letter-spacing: .12em;
+}
+
+#achievements .gsa-selected {
+  padding: 5px 8px;
+  border: 1px solid rgba(88, 201, 153, .22);
+  border-radius: 999px;
+  background: rgba(88, 201, 153, .06);
+  color: #92e2bb;
+  font: 700 .53rem var(--site-font-mono, monospace);
+  letter-spacing: .06em;
+}
+
+#achievements .gsa-headline {
+  margin: 10px 0;
+  color: #dceeff;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+#achievements .gsa-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+#achievements .gsa-details span,
+#achievements .achievement-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 4px 3px 0;
+  padding: 6px 9px;
+  border: 1px solid rgba(151, 190, 211, .13);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .03);
+  color: #b5c5d0;
+  font: 500 .58rem var(--site-font-mono, monospace);
+  line-height: 1.4;
+}
+
+#achievements .achievement-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 9px 12px;
+  border: 1px solid rgba(105, 220, 235, .2);
+  border-radius: 9px;
+  background: rgba(0, 210, 235, .055);
+  color: #8ce8ef;
+  font-size: .65rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+#achievements .achievement-proof:hover {
+  transform: translateY(-2px);
+  border-color: rgba(105, 220, 235, .38);
+  background: rgba(0, 210, 235, .1);
+  color: #f0fdff;
+}
+
+#achievements .achievements-more {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  padding: 15px;
+  border-top: 1px solid rgba(151, 190, 211, .1);
+  color: #8196a8;
+  font-size: .72rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Responsive layouts */
+@media (max-width: 900px) {
+  .certificates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #achievements .achievements-container {
+    gap: 12px;
+  }
+
+  #achievements .achievement-card {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 760px) {
+  .experience-timeline {
+    padding-left: 44px;
+  }
+
+  .experience-timeline::before {
+    left: 13px;
+  }
+
+  .experience-node {
+    left: -44px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .certificates-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-featured-visual {
+    min-height: 290px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 205, 225, .1);
+  }
+
+  .certificate-featured-content {
+    padding: 25px 22px;
+  }
+
+  #achievements .achievements-container {
+    grid-template-columns: 1fr;
+  }
+
+  #achievements .achievement-featured {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .experience-section,
+  .certificates-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .experience-card {
+    padding: 19px;
+  }
+
+  .experience-card-top {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .experience-date {
+    align-self: flex-start;
+  }
+
+  .experience-leadership-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .experience-leadership-highlights div {
+    padding: 10px 6px;
+  }
+
+  .experience-leadership-highlights strong {
+    font-size: .9rem;
+  }
+
+  .experience-leadership-highlights span {
+    font-size: .53rem;
+  }
+
+  .certificates-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .certificate-card {
+    min-height: 0;
+    padding: 19px;
+  }
+
+  .certificate-overview-card {
+    min-height: 82px;
+  }
+
+  .certificate-featured-visual {
+    min-height: 240px;
+    padding: 20px;
+  }
+
+  #achievements {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #achievements .achievement-card,
+  #achievements .achievement-featured {
+    gap: 12px;
+    padding: 19px 16px;
+  }
+
+  #achievements .achievement-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  #achievements .achievement-content h3 {
+    font-size: .94rem;
+  }
+
+  #achievements .achievement-content p {
+    font-size: .7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card,
+  .certificate-card,
+  .certificate-btn,
+  #achievements .achievement-card,
+  #achievements .achievement-proof {
+    transition: none !important;
+  }
+
+  .experience-card:hover,
+  .certificate-card:hover,
+  .certificate-btn:hover,
+  #achievements .achievement-card:hover,
+  #achievements .achievement-proof:hover {
+    transform: none !important;
+  }
+}

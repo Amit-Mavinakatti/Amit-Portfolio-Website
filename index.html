@@ -23457,35 +23457,54 @@ window.addEventListener("scroll", () => {
 
 <script>
 /* PORTFOLIO COMPACT DISCLOSURES
-   Keeps every original item and interaction; groups long collections
-   behind native, keyboard-accessible disclosure controls. */
+   Shows a useful preview first and expands the remaining original items on demand. */
 (() => {
   const disclosures = [
-    { selector: ".journey-timeline", items: ".journey-item", title: "Explore the full journey", detail: "Year-by-year milestones" },
-    { selector: ".coding-platform-grid", items: ".coding-platform-card", title: "Explore coding profiles", detail: "Platforms and practice details" },
-    { selector: ".projects-grid", items: ".project-card", title: "Explore all projects", detail: "Project cards and build details" },
-    { selector: ".skills-main-grid", items: ".skill-domain", title: "Explore technical skills", detail: "Technologies grouped by domain" },
-    { selector: ".certificates-grid", items: ".certificate-card", title: "Explore all credentials", detail: "Certificates and learning records" },
-    { selector: ".experience-timeline", items: ".experience-item", title: "Explore experience", detail: "Programs, roles and responsibilities" },
-    { selector: ".achievements-container", items: ".achievement-card", title: "Explore achievements", detail: "Recognition, awards and milestones" },
-    { selector: ".social-accounts-grid", items: ".social-account-card", title: "Explore all platforms", detail: "Developer, learning and social profiles" }
+    { selector: ".journey-timeline", items: ".journey-item", visible: 3, title: "Explore the full journey", detail: "Year-by-year milestones" },
+    { selector: ".coding-platform-grid", items: ".coding-platform-card", visible: 3, title: "Explore coding profiles", detail: "Platforms and practice details" },
+    { selector: ".projects-grid", items: ".project-card", visible: 3, title: "Explore all projects", detail: "Project cards and build details" },
+    { selector: ".skills-main-grid", items: ".skill-domain", visible: 3, title: "Explore technical skills", detail: "Technologies grouped by domain" },
+    { selector: ".certificates-grid", items: ".certificate-card", visible: 3, title: "Explore all credentials", detail: "Certificates and learning records" },
+    { selector: ".experience-timeline", items: ".experience-item", visible: 2, title: "Explore experience", detail: "Programs, roles and responsibilities" },
+    { selector: ".achievements-container", items: ".achievement-card", visible: 2, title: "Explore achievements", detail: "Recognition, awards and milestones" },
+    { selector: ".social-accounts-grid", items: ".social-account-card", visible: 3, title: "Explore all platforms", detail: "Developer, learning and social profiles" }
   ];
 
-  disclosures.forEach(({ selector, items, title, detail }) => {
+  disclosures.forEach(({ selector, items, visible, title, detail }) => {
     const content = document.querySelector(selector);
-    if (!content || content.closest("details")) return;
+    if (!content || content.dataset.compactReady) return;
+    const cards = [...content.querySelectorAll(items)];
+    if (cards.length <= visible) return;
 
-    const count = content.querySelectorAll(items).length;
-    const disclosure = document.createElement("details");
-    disclosure.className = "portfolio-disclosure";
+    content.dataset.compactReady = "true";
+    content.classList.add("portfolio-collapsed");
+    content.style.setProperty("--portfolio-visible-items", visible);
+
+    const control = document.createElement("details");
+    control.className = "portfolio-disclosure";
     const summary = document.createElement("summary");
-    summary.innerHTML = '<span class="disclosure-copy"><strong></strong><small></small></span><span class="disclosure-count"></span><span class="disclosure-chevron" aria-hidden="true"></span>';
-    summary.querySelector("strong").textContent = title;
-    summary.querySelector("small").textContent = detail;
-    summary.querySelector(".disclosure-count").textContent = count + (count === 1 ? " item" : " items");
-    disclosure.appendChild(summary);
-    content.parentNode.insertBefore(disclosure, content);
-    disclosure.appendChild(content);
+    const copy = document.createElement("span");
+    copy.className = "disclosure-copy";
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    const caption = document.createElement("small");
+    caption.textContent = detail;
+    copy.append(heading, caption);
+
+    const count = document.createElement("span");
+    count.className = "disclosure-count";
+    count.textContent = (cards.length - visible) + " more";
+    const chevron = document.createElement("span");
+    chevron.className = "disclosure-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    summary.append(copy, count, chevron);
+    control.appendChild(summary);
+    content.parentNode.insertBefore(control, content);
+
+    control.addEventListener("toggle", () => {
+      content.classList.toggle("portfolio-expanded", control.open);
+      count.textContent = control.open ? "Show less" : (cards.length - visible) + " more";
+    });
   });
 })();
 </script>

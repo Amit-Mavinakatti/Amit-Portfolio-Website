@@ -23478,7 +23478,7 @@ window.addEventListener("scroll", () => {
 
     content.dataset.compactReady = "true";
     content.classList.add("portfolio-collapsed");
-    content.style.setProperty("--portfolio-visible-items", visible);
+    cards.forEach((card, index) => card.classList.toggle("portfolio-item-overflow", index >= visible));
 
     const control = document.createElement("details");
     control.className = "portfolio-disclosure";
@@ -23503,6 +23503,7 @@ window.addEventListener("scroll", () => {
 
     control.addEventListener("toggle", () => {
       content.classList.toggle("portfolio-expanded", control.open);
+      cards.forEach((card) => card.classList.toggle("portfolio-item-hidden", !control.open && card.classList.contains("portfolio-item-overflow")));
       count.textContent = control.open ? "Show less" : (cards.length - visible) + " more";
     });
   });

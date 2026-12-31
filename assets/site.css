@@ -163,8 +163,8 @@ section:not(#home) { padding-block: clamp(2.6rem, 5vw, 4.4rem) !important; }
   transition: transform .2s ease;
 }
 .portfolio-disclosure[open] .disclosure-chevron { transform: rotate(225deg) translate(-2px,-1px); }
-.portfolio-collapsed:not(.portfolio-expanded) > :nth-child(n + 4) { display: none !important; }
-.portfolio-collapsed[style*="--portfolio-visible-items: 2"]:not(.portfolio-expanded) > :nth-child(n + 3) { display: none !important; }
+.portfolio-item-hidden { display: none !important; }
+.portfolio-expanded .portfolio-item-hidden { display: initial !important; }
 @media (max-width: 760px) {
   section:not(#home) { padding-block: 2.4rem !important; }
   .projects-featured { grid-template-columns: 1fr !important; }

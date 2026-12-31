@@ -166,6 +166,50 @@
   }
 
   async function loadLeetCode() {
+    const username = "AmitMavinakatti";
+    const cacheKey = "creator-analytics:leetcode:" + username.toLowerCase();
+    const cacheTtl = 30 * 60 * 1000;
+    let cached = null;
+
+    try {
+      cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    } catch (_) {
+      cached = null;
+    }
+
+    const renderStats = (user, savedAt, isCached) => {
+      const rows = user && user.submitStats && user.submitStats.acSubmissionNum;
+      if (!Array.isArray(rows)) throw new Error("LeetCode public stats were not returned.");
+
+      const get = (difficulty) => {
+        const row = rows.find((item) => item.difficulty === difficulty);
+        return row ? Number(row.count) || 0 : 0;
+      };
+      const all = get("All");
+      const easy = get("Easy");
+      const medium = get("Medium");
+      const hard = get("Hard");
+      $("creator-leetcode-total").textContent = number(all);
+      $("creator-leetcode-easy").textContent = number(easy);
+      $("creator-leetcode-medium").textContent = number(medium);
+      $("creator-leetcode-hard").textContent = number(hard);
+      const max = Math.max(easy, medium, hard, 1);
+      $("creator-leetcode-easy-bar").style.width = (easy / max * 100) + "%";
+      $("creator-leetcode-medium-bar").style.width = (medium / max * 100) + "%";
+      $("creator-leetcode-hard-bar").style.width = (hard / max * 100) + "%";
+      setStatus("creator-leetcode-status", isCached ? "cached" : "live", isCached ? "Cached · LeetCode" : "Live · LeetCode");
+      $("creator-leetcode-updated").textContent = (isCached ? "Last successful sync " : "Updated ") +
+        new Intl.DateTimeFormat("en-IN", {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        }).format(new Date(savedAt));
+    };
+
+    if (cached && cached.user && Number.isFinite(cached.savedAt) && Date.now() - cached.savedAt < cacheTtl) {
+      renderStats(cached.user, cached.savedAt, true);
+      return;
+    }
+
     const query = `query userPublicProfile($username: String!) {
       matchedUser(username: $username) {
         username
@@ -174,38 +218,38 @@
         }
       }
     }`;
-    const payload = await fetchJson("https://leetcode.com/graphql/", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query, variables: { username: "amitmd8" } })
+    const params = new URLSearchParams({
+      query,
+      variables: JSON.stringify({ username })
     });
+    const endpoint = "https://proxy.cors.dev/https://leetcode.com/graphql?" + params.toString();
 
-    const rows = payload && payload.data && payload.data.matchedUser && payload.data.matchedUser.submitStats && payload.data.matchedUser.submitStats.acSubmissionNum;
-    if (!Array.isArray(rows)) throw new Error("LeetCode public stats were not returned.");
-
-    const get = (difficulty) => {
-      const row = rows.find((item) => item.difficulty === difficulty);
-      return row ? Number(row.count) || 0 : 0;
-    };
-    const all = get("All");
-    const easy = get("Easy");
-    const medium = get("Medium");
-    const hard = get("Hard");
-    $("creator-leetcode-total").textContent = number(all);
-    $("creator-leetcode-easy").textContent = number(easy);
-    $("creator-leetcode-medium").textContent = number(medium);
-    $("creator-leetcode-hard").textContent = number(hard);
-    const max = Math.max(easy, medium, hard, 1);
-    $("creator-leetcode-easy-bar").style.width = (easy / max * 100) + "%";
-    $("creator-leetcode-medium-bar").style.width = (medium / max * 100) + "%";
-    $("creator-leetcode-hard-bar").style.width = (hard / max * 100) + "%";
-    setStatus("creator-leetcode-status", "live", "Live · LeetCode");
-    $("creator-leetcode-updated").textContent = updatedLabel();
+    try {
+      const payload = await fetchJson(endpoint);
+      const user = payload && payload.data && payload.data.matchedUser;
+      if (!user || user.username.toLowerCase() !== username.toLowerCase()) {
+        throw new Error("The supplied LeetCode profile could not be matched.");
+      }
+      const savedAt = Date.now();
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify({ savedAt, user }));
+      } catch (_) {
+        // Private browsing or storage restrictions must not block live stats.
+      }
+      renderStats(user, savedAt, false);
+    } catch (error) {
+      if (cached && cached.user && Number.isFinite(cached.savedAt)) {
+        renderStats(cached.user, cached.savedAt, true);
+        setStatus("creator-leetcode-status", "cached", "Cached · LeetCode");
+      } else {
+        throw error;
+      }
+    }
   }
 
   function markLeetCodeUnavailable() {
     setStatus("creator-leetcode-status", "error", "Unavailable");
-    $("creator-leetcode-updated").textContent = "Live stats unavailable; profile link remains available";
+    $("creator-leetcode-updated").textContent = "Live stats unavailable; open the profile for current data";
   }
 
   async function refreshAll() {

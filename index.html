@@ -8,15 +8,37 @@
   <script>
     (function () {
       var savedTheme = "dark";
+
       try {
         var storedTheme = localStorage.getItem("aps-portfolio-theme");
         if (storedTheme === "light" || storedTheme === "dark") {
           savedTheme = storedTheme;
         }
       } catch (error) {
-        /* Keep the current dark appearance when storage is unavailable. */
+        /* Storage is optional; theme switching still works in memory. */
       }
-      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      var root = document.documentElement;
+      root.setAttribute("data-theme", savedTheme);
+
+      window.togglePortfolioTheme = function () {
+        var nextTheme = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", nextTheme);
+
+        var toggle = document.getElementById("themeToggle");
+        if (toggle) {
+          var label = nextTheme === "light" ? "Switch to dark theme" : "Switch to light theme";
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+          toggle.setAttribute("aria-pressed", String(nextTheme === "light"));
+        }
+
+        try {
+          localStorage.setItem("aps-portfolio-theme", nextTheme);
+        } catch (error) {
+          /* The current page still changes theme when storage is unavailable. */
+        }
+      };
     })();
   </script>
   <title>Amit Mavinakatti | Computer Science Student & Aspiring Software Engineer</title>
@@ -9763,6 +9785,7 @@ section {
     aria-label="Switch to light theme"
     aria-pressed="false"
     title="Switch to light theme"
+    onclick="togglePortfolioTheme()"
   >
     <i class="fas fa-sun theme-icon-light" aria-hidden="true"></i>
     <i class="fas fa-moon theme-icon-dark" aria-hidden="true"></i>
@@ -22673,43 +22696,6 @@ window.addEventListener("scroll", () => {
       cards.forEach((card) => card.classList.toggle("portfolio-item-hidden", !control.open && card.classList.contains("portfolio-item-overflow")));
       count.textContent = control.open ? "Show less" : (cards.length - visible) + " more";
     });
-  });
-})();
-</script>
-
-<script>
-(function () {
-  const themeToggle = document.getElementById("themeToggle");
-  if (!themeToggle) return;
-
-  const root = document.documentElement;
-
-  function applyTheme(theme, persist) {
-    const nextTheme = theme === "light" ? "light" : "dark";
-    root.setAttribute("data-theme", nextTheme);
-
-    const switchLabel = nextTheme === "dark"
-      ? "Switch to light theme"
-      : "Switch to dark theme";
-
-    themeToggle.setAttribute("aria-label", switchLabel);
-    themeToggle.setAttribute("title", switchLabel);
-    themeToggle.setAttribute("aria-pressed", String(nextTheme === "light"));
-
-    if (persist) {
-      try {
-        localStorage.setItem("aps-portfolio-theme", nextTheme);
-      } catch (error) {
-        /* Theme switching remains functional for this page view. */
-      }
-    }
-  }
-
-  applyTheme(root.getAttribute("data-theme") || "dark", false);
-
-  themeToggle.addEventListener("click", function () {
-    const currentTheme = root.getAttribute("data-theme") || "dark";
-    applyTheme(currentTheme === "dark" ? "light" : "dark", true);
   });
 })();
 </script>

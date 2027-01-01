@@ -4,6 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script>
+    (function () {
+      var savedTheme = "dark";
+      try {
+        var storedTheme = localStorage.getItem("aps-portfolio-theme");
+        if (storedTheme === "light" || storedTheme === "dark") {
+          savedTheme = storedTheme;
+        }
+      } catch (error) {
+        /* Keep the current dark appearance when storage is unavailable. */
+      }
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
   <title>Amit Mavinakatti | Computer Science Student & Aspiring Software Engineer</title>
 
 <meta name="description"
@@ -9740,6 +9755,18 @@ section {
     <span>Explore</span>
     <i class="fas fa-arrow-right"></i>
   </a>
+
+  <button
+    class="theme-toggle"
+    id="themeToggle"
+    type="button"
+    aria-label="Switch to light theme"
+    aria-pressed="false"
+    title="Switch to light theme"
+  >
+    <i class="fas fa-sun theme-icon-light" aria-hidden="true"></i>
+    <i class="fas fa-moon theme-icon-dark" aria-hidden="true"></i>
+  </button>
 
 
   <button class="menu-toggle" aria-label="Open menu">
@@ -22646,6 +22673,43 @@ window.addEventListener("scroll", () => {
       cards.forEach((card) => card.classList.toggle("portfolio-item-hidden", !control.open && card.classList.contains("portfolio-item-overflow")));
       count.textContent = control.open ? "Show less" : (cards.length - visible) + " more";
     });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const themeToggle = document.getElementById("themeToggle");
+  if (!themeToggle) return;
+
+  const root = document.documentElement;
+
+  function applyTheme(theme, persist) {
+    const nextTheme = theme === "light" ? "light" : "dark";
+    root.setAttribute("data-theme", nextTheme);
+
+    const switchLabel = nextTheme === "dark"
+      ? "Switch to light theme"
+      : "Switch to dark theme";
+
+    themeToggle.setAttribute("aria-label", switchLabel);
+    themeToggle.setAttribute("title", switchLabel);
+    themeToggle.setAttribute("aria-pressed", String(nextTheme === "light"));
+
+    if (persist) {
+      try {
+        localStorage.setItem("aps-portfolio-theme", nextTheme);
+      } catch (error) {
+        /* Theme switching remains functional for this page view. */
+      }
+    }
+  }
+
+  applyTheme(root.getAttribute("data-theme") || "dark", false);
+
+  themeToggle.addEventListener("click", function () {
+    const currentTheme = root.getAttribute("data-theme") || "dark";
+    applyTheme(currentTheme === "dark" ? "light" : "dark", true);
   });
 })();
 </script>
